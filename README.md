@@ -89,22 +89,51 @@ Expected inspection outputs include 72 unique hour-ending timestamps, zero dupli
 
 One observation represents one approximately 4 km grid cell for the hour preceding its timestamp. Pacific times are derived from UTC, and rainfall in inches is calculated as `rainfall_mm / 25.4`. We use 1.2 inches in one hour as an initial screening threshold, based on the mentor's approximate 1.2–1.5 inch range for locations west of the mountains. Confirming extremes requires location-specific thresholds, verifying the intended geographic region, and comparison with nearby rain gauges. The hourly maximum can come from a different cell each hour; it does not track one fixed location or establish terrain-induced airflow blocking.
 
-## ERA-5 Analysis
+## ERA5 Reanalysis Analysis
 
 ### Overview
 
-In this dataset, we visualize a reanalysis project from the European Center for Medium Range Weather Forecast (ECMWF), which takes in decades of historical data from surface to atmospheric levels. It is important to note that the ERA-5 dataset is on a 25 degree grid scale, or 25 km scale, so it smooths out events that are extreme and localized, and is better for visualizing long term events that happen on a bigger scale.
+`era5/ERA_5.ipynb` uses ECMWF's ERA5 hourly reanalysis to look at 10 m wind and total precipitation over San Diego County for all of 2024. It screens for heavy-rainfall hours with the same 1.2–1.5 inch one-hour range used for Stage IV, plus a 1.6–2.4 inch three-hour range. It also plots daily wind speed and daily precipitation for the year, then zooms into January 21–23, 2024.
 
 ### Data Access
 
-The data is derived from Copernicus Data Storage (CSD) but is originally collected from the ECMWF.
+The data comes from the Copernicus Climate Data Store (CDS) dataset [ERA5 hourly data on single levels from 1940 to present](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels). The notebook downloads it with the CDS API, so no manual download is needed:
 
-Data source: [https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download)
+1. Create a free CDS account and accept the dataset's licence on its download page.
+2. Copy your API key from your CDS profile into a file named `~/.cdsapirc`:
 
-Here, you can choose from different variables for the dataset. In our case, we included the variables: 10m u-component of wind, 10m v-component of wind, and Total precipitation. You must create an account with the CDS and get an API key to access the data.
+   ```
+   url: https://cds.climate.copernicus.eu/api
+   key: <your-api-key>
+   ```
 
-### Initial Analysis
-For our initial analysis, we graphed the daily wind speed and precipitation levels in San Diego county for 2024, and the hourly precipitation levels for the January 21-23, 2024 floods that happened in San Diego. The visualizations support the limitations of this dataset.
+   Keep this file out of the repository and never paste the key into the notebook.
+
+The notebook requests `10m_u_component_of_wind`, `10m_v_component_of_wind`, and `total_precipitation` for every hour of 2024. The area is North 33.5°, West −117.6°, South 32.5°, East −116.1°, which comes back as a 5 × 6 grid at 0.25° (about 25 km) spacing. Monthly NetCDF files are saved to `era5/data/`, which is excluded from Git. Months that are already downloaded are skipped, so the notebook can be rerun without downloading everything again. A full download takes about 30–40 minutes, depending on the CDS queue.
+
+### Dependencies
+
+Use Python 3.12 with numpy, pandas, xarray, netCDF4, cdsapi (0.7.2 or newer), matplotlib, and Jupyter Notebook. You can add the missing packages to the `rainfall` environment from the Stage IV section:
+
+```bash
+conda activate rainfall
+conda install -c conda-forge netcdf4 "cdsapi>=0.7.2"
+```
+
+### Reproduce the Notebook
+
+```bash
+conda activate rainfall
+python -m notebook
+```
+
+Open `era5/ERA_5.ipynb`, select the **Python (rainfall)** kernel, and run all cells from top to bottom. You can skip the `!pip install` cell if the packages above are already installed. The notebook finds the repository from its working directory, so launch Jupyter from the repository root or any folder inside it.
+
+Expected outputs: 12 monthly files covering 8,784 hours, and no one-hour or three-hour events in the screening ranges. The grid-cell maxima are 0.27 inches for one hour and 0.79 inches for three hours, both on February 1, 2024. The area-mean total for 2024 is 12.99 inches, and the wettest day is February 6, 2024 at 1.25 inches. The peak hourly value for January 21–23, 2024 is 0.22 inches.
+
+### Interpretation
+
+ERA5's grid spacing of about 25 km averages rainfall over a much larger area than Stage IV's 4 km cells. It therefore smooths out short, localized bursts. This is why ERA5 shows only 0.22 inches in its peak hour on January 22, 2024, while Stage IV found 30 cell-hours at or above 1.2 inches. ERA5 is better suited to describing the large-scale wind and moisture setup around a storm than to identifying extreme hourly rainfall.
 
 ## Appendix: AI and Human Contributions
 
