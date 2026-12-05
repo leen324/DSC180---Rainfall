@@ -144,7 +144,7 @@ ERA5's grid spacing of about 25 km averages rainfall over a much larger area tha
 
 ### Calvin Truong
 - **Human contribution:** Accessed and explored NOAA ISD weather observations from KSAN and KIPL, developed Python analysis of meteorological variables and created visualizations during San Diego's extreme rainfall in January 21-23, 2024, interpreted potential relationships between said variables and mountain terrain.
-- **AI contribution:** Assisted with understanding dataset access and identifying coastal and inland stations suitable for comparison, explained meterological variables their potential relationship to mountain blocking, and helped clean and refine visualizations after processing data. Also assisted in drafting and explaining certain visualizations.
+- **AI contribution:** Assisted with understanding dataset access and identifying coastal and inland stations suitable for comparison, explained meteorological variables and their potential relationship to mountain blocking, and helped clean and refine visualizations after processing data. Also assisted in drafting and explaining certain visualizations.
 - **Validation:** Evaluated interpretations and hypothesis and avoided claims that had yet been confirmed due to insufficient analysis, looked into visualizations to ensure trends matched with the real world events.
 
 ### Faline Le
