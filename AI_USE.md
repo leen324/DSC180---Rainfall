@@ -125,6 +125,14 @@ For now, I have listed the prompts that I had used to assist me in understanding
 5. What can differences in atmospheric pressure between KSAN and KIPL tell us about wind patterns, and how can this be related to mountain blocking?
 
 
+6. I want to make more visuals, can you find similar, different datasets and aid in cleaning them so I can create visualizations?
+
+7. Can you investigate into hourly rainfall availability, reporting windows, and comparisons with Andrew's Stage IV results
+
+8. After some feedback, I would like to make some quick edits to my visuals. For my coastal and inland pressure visualization, can you make the equation at the bottom bigger and more visible? On top of that, I'd like you to create a legend for my January 2024 Timeline visualization so audience members can more easily see what the blue and orange markers represent.
+
+9. Please summarize my different visualizations so I can use them as a stepping point write to any reader viewing my notebook an explanation of what is happening.
+
 ## Faline's logs
 
 I mainly used Claude to help guide me through the setup of getting the dataset from the ERA-5 website: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview. The following include the prompts I used:
