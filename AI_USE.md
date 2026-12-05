@@ -113,7 +113,7 @@ These checks show that rainfall is not null everywhere. Missing rainfall is reta
 The counts sum to 30, consistent with the print statement. These are 30 **cell-hour observations**, not necessarily 30 distinct locations or 30 separate storms. Coordinates are displayed instead of assigning unverified coastal/inland categories. Comparison with nearby gauges and location-specific thresholds remains future work.
 
 ## Calvin's logs
-For now, I have listed the prompts that I had used to assist me in understanding and executing my analysis.
+For now, I have listed the prompts that I had used through Codex on GPT-6.1 Sol Medium to assist me in understanding and executing my analysis.
 1. How do I access the NOAA COOP HPD v2 dataset https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database, and can you help me understand the data that I need?
 
 2. Can you find two weather stations that I can pull out of the dataset to be able to compare different areas in San Diego? Preferably, ones on either side of the mountain terrains (so like one more coastal/one more inland).
